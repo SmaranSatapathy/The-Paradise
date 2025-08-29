@@ -1,0 +1,599 @@
+@import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vast+Shadow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Miltonian&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
+
+:root{
+    --my-font-size:6rem;
+}
+*{
+    padding: 0;
+    margin: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+body{
+    background: linear-gradient(to bottom, red,blue, yellow);
+}
+
+h2.cuisine,h2.book,h2.services,h2.about{
+    font-family: "Rye", serif;
+    font-weight: 400;
+    font-style: normal;
+    padding-left: 7px;
+}
+
+.banner{
+    width: 100%;
+    height: 100vh;
+    /* border: 1px solid red; */
+    /* background-color: green; */
+    position: relative;
+    /* z-index: 1; */
+    overflow: hidden;
+}
+
+.banner::before{
+    content: "";
+    position: absolute;
+    /* z-index: -1; */
+    top: 0px;
+    left: 0px;
+    height: 100%;
+    width: 0;
+    background-color: green;
+    animation: banner-animation-left 2s forwards ease-in;
+}
+
+@keyframes banner-animation-left{
+    0%{width: 0vw;}
+    100%{width: 50vw;}
+}
+
+.banner::after{
+    content: "";
+    background-color: orange;
+    width: 0vw;
+    height: 100%;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    /* z-index: -1; */
+    animation: banner-animation-right 2s forwards ease-in;
+}
+
+@keyframes banner-animation-right{
+    0%{width: 0vw;}
+    100%{width: 50vw;}
+}
+
+.banner img{
+    width: 200px;
+    height: 200px;
+    border-radius: 50px;
+    position:absolute;
+    top:18vh;
+    left: 41.5vw;
+    opacity: 0;
+    z-index: 1;
+    animation: banner-img-animation 2s forwards ease-in;
+    /* backdrop-filter: drop-shadow(3px 3px 10px black); */
+}
+
+@keyframes banner-img-animation{
+    0%{opacity: 0; transform: scale(0);}
+    100%{opacity: 1;transform: scale(1.05);}
+}
+
+
+.banner h1{
+    position: absolute;
+    z-index: 2;
+    top: 50vh;
+    left: 35vw;
+    animation: banner-name-animation 2s forwards ease-in;
+    animation-delay: 2s;
+    opacity:0;
+    font-family: "Manufacturing Consent", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: var(--my-font-size);
+}
+
+.banner ul{
+    position: absolute;
+    z-index: 1;
+    top: 75vh;
+    left: 43vw;
+}
+
+.banner ul li{
+    list-style: none;
+    font-size: calc(var(--my-font-size) - 2rem);
+    opacity: 0;
+    position: absolute;
+    left: 0vw;
+    animation: greeting-ani 4s infinite  ease-in;
+}
+
+@keyframes greeting-ani{
+    0%{opacity: 0;}
+    25%{opacity: 0;}
+    50%{opacity: 0;}
+    75%{opacity: 0;}
+    100%{opacity: 1;transform: translateY(-10px);}
+}
+
+.banner ul li:nth-child(1) { animation-delay: 0s; }
+.banner ul li:nth-child(2) { animation-delay: 4s; }
+.banner ul li:nth-child(3) { animation-delay: 8s; }
+.banner ul li:nth-child(4) { animation-delay: 12s; }
+.banner ul li:nth-child(5) { animation-delay: 16s; }
+.banner ul li:nth-child(6) { animation-delay: 20s; }
+.banner ul li:nth-child(7) { animation-delay: 24s; }
+.banner ul li:nth-child(8) { animation-delay: 28s; }
+.banner ul li:nth-child(9) { animation-delay: 32s; }
+
+
+/* .banner h1{animation-delay: 4s;} */
+
+@keyframes banner-name-animation{
+    0%{opacity: 0; transform: translateY(40px);}
+    100%{opacity: 1; transform: translateY(-1px);}
+}
+
+/* WELCOME SECTION */
+.welcome{
+    width: 100%;
+    height: 500px;
+    position:relative;
+}
+
+.welcome video{
+    position:absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(7px);
+}
+
+.welcome video::after{
+    background-color: rgb(97, 97, 97);
+}
+.welcome h2{
+    text-align: center;
+    font-weight: bolder;
+    font-family: "Miltonian", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    font-size: calc(var(--my-font-size) - 3rem);
+}
+
+.welcome p{
+    padding: 10px;
+    color: white;
+    position: absolute;
+    bottom: 5vh;
+    font-size: x-large;
+}
+
+/* BOOK SECTION */
+.book{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.book h2.book{
+    /* position: absolute; */
+    left: 1vw;
+}
+
+.book .book_section{
+    display:flex;
+    justify-content: center;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+.book .book_section button.book{
+    width: max-content;
+    height: 40px;
+    padding: 10px;
+    border-radius: 7px;
+    background-color: rgb(255, 72, 0);
+    font-weight: bold;
+}
+
+.book button.book a{
+    color: white;
+}
+
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CARD SECTION */
+.cuisine{
+    
+}
+
+.cuisine .card_section{
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+.cuisine .card_section .card{
+    width: 300px;
+    height: 150px;
+    border: 1px solid black;
+    display: flex;
+    /* justify-content: space-between; */
+    flex-direction: row;
+    border-radius: 7px;
+    background: linear-gradient(to right,#301e3c,rgb(176, 21, 228));
+    color: white;
+}
+
+.cuisine .card_section .card img{
+    /* width: 100%; */
+    height: 100%;
+    /* border: 1px solid red; */
+}
+
+.cuisine .card_section .card p{
+    padding: 10px;
+    font-size: calc(var(--my-font-size) - 5rem);
+}
+
+/* SERVICES SECTION */
+.services{
+
+}
+
+.services .services_section{
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.services .services_section .card_section{
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.services .services_section .card_section .service_card{
+    padding: 10px;
+    width: 200px;
+    /* height: 240px; */
+    max-height: 150px;
+    border: 1px solid black;
+    border-radius: 7px;
+    /* background-color: #bc3f45; */
+    /* background-color: #192d44; */
+    background: linear-gradient(to bottom, #192d44,rgb(38, 150, 4));
+    color: white;
+    /* transition: all 0.3s ease-in-out; */
+    /* overflow: hidden; */
+    /* position: relative; */
+}
+
+.services .services_section .card_section .service_card img{
+    width: 100%;
+}
+
+.services .services_section .card_section .service_card p{
+    /* border: 1px solid red; */
+    padding: 5px;
+    display: none;
+}
+
+.services .services_section .card_section .service_card:hover{
+    max-height: 240px;
+    transition: all 0.7s ease-in-out;
+}
+
+.services .services_section .card_section .service_card:hover p{
+    /* max-height: 240px; */
+    display: block;
+    transition: all 0.7s ease-in-out;
+}
+
+.services .services_section .card_section .service_card h4.name{
+    text-align: center;
+
+}
+
+/* About Section */
+.about{
+
+}
+
+.about p{
+    padding: 15px;
+}
+
+footer.footer{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+footer.footer a{
+    color: black;
+    font-size: calc(var(--my-font-size) - 5rem);
+}
+
+/* FORM */
+.form_body{
+    background-image: linear-gradient(to right, #007eff, #00ff74);
+}
+
+.form_navbar{
+    width:100%;
+    height: 5vh;
+    /* border: 1px solid black; */
+    /* text-align: center; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: calc(var(--my-font-size) - 4rem);
+    background-color: rgb(240, 252, 80,0.8);
+}
+
+.form_navbar #return{
+    cursor: pointer;
+}
+
+.table_form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    align-self: center;
+    position: relative;
+}
+
+.form{
+    width: 50vw;
+    height: max-content;
+    border-radius: 7px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 15px;
+    backdrop-filter: blur(15px);
+    /* border: 1px solid rgba(255, 255, 255, 0.4); */
+    border: 1px solid #0d000c;
+    position: relative;
+    top: 5vh;
+}
+
+.form h2{
+    text-align: center;
+    font-family: "Vast Shadow", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.form .gender{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.form .gender label{
+    text-align: center;
+}
+
+.form .full_name{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+}
+
+.form #fname,.form #lname{
+    width: 50%;
+}
+
+.form input{
+    padding: 10px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    border: none;
+    border-bottom: 1px solid gray;
+}
+
+.form .buttons{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form .buttons button{
+    padding: 7px;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form button#clear{
+    background-color: rgb(238, 48, 48);
+}
+
+.form button#submit{
+    background-color: #007eff;
+}
+
+/* DIALOGUE BOX */
+.dialogue_section{
+    border: 1px solid black;
+    width: fit-content;
+    height: max-content;
+    background-color: rgb(207, 207, 207,0.7);
+    position: absolute;
+    z-index: 1;
+    border-radius: 7px;
+    backdrop-filter: blur(10px);
+    display: none;
+    animation: pop-in 0.2s forwards ease-in;
+}
+
+@keyframes pop-in{
+    0%{opacity: 0; transform: scaleX(0.8);}
+    100%{opacity: 1; transform: scaleX(1);}
+}
+
+.dialog{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    height: max-content;
+}
+
+.dialogue_section .dialog span.material-symbols-outlined{
+    position: absolute;
+    right: 0px;
+    cursor: pointer;
+} 
+
+.dialogue_section .dialog h2{
+    text-align: center;
+}
+
+.dialogue_section .dialog p#form_details{
+    font-size: calc(var(--my-font-size) - 5rem);
+}
+
+.dialogue_section .dialog p{
+    font-size: calc(var(--my-font-size) - 5rem);
+    text-align: center;
+    font-weight: bold;
+}
+
+.dialogue_section .dialog .dialog_buttons{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    gap: 20px;
+    padding-bottom: 10px;
+}
+
+.dialogue_section .dialog button{
+    padding: 7px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.dialogue_section .dialog .dialog_buttons button #confirm{
+    background-color: #00ff74;
+}
+
+.dialogue_section .dialog .dialog_buttons button #cancel{
+    background-color: rgb(255, 87, 87);
+}
+
+/* MEDIA QUERY */
+@media (max-width:840px)
+{
+    .banner img{
+        position: relative;
+        left: 30vw;
+        height: 50vh;
+        width: 40vw;
+    }
+
+    .banner h1{
+        font-size: calc(var(--my-font-size) - 1rem);
+        position: relative;
+        top: 20vh;
+        left: 30vw;
+    }
+
+    .welcome p{
+        font-size: calc(var(--my-font-size) - 5rem);
+    }
+
+    .cuisine{
+
+    }
+
+    .cuisine .card_section{
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cuisine .card_section .card p{
+        font-size: calc(var(--my-font-size) - 5rem);
+        padding: 3px;
+    }
+}
+
+@media (max-width:580px)
+{
+    .banner h1{
+        position: relative;
+        left: 20vw;
+        font-size: calc(var(--my-font-size) - 2rem);
+    }
+    .services{
+        width: 100%;
+    }
+
+    .services .services_section .card_section{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+@media (max-width:450px)
+{
+    .welcome h2.welcome{
+        font-size: calc(var(--my-font-size) - 4rem);
+    }
+    .welcome p{
+        /* font-size: calc(var(--my-font-size) - 5.5rem); */
+        font-size: small;
+    }
+
+    .table_form .form h2{
+        font-size: calc(var(--my-font-size) - 5rem);
+    }
+
+    .table_form .form .gender p{
+        text-align: center;
+    }
+}

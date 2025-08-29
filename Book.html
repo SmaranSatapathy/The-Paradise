@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Table - The Paradise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close" /> -->
+</head>
+<body class="form_body">
+    <div class="form_navbar">
+        <span class="material-symbols-outlined" id="return">
+        arrow_back</span>
+        Return Home
+    </div>
+    <div class="table_form">
+        <form class="form">
+            <h2 id="greeting"></h2>
+            <div class="gender">
+                <p>Choose your Gender: </p>
+            <label for=""><input type="radio" name="gender" value="male" id="male">Male</label>
+            <label for=""><input type="radio" name="gender" value="female" id="female">Female</label>
+            </div>
+            <div class="full_name">
+                <input type="text" name="" id="fname" placeholder="Enter first name" required>
+                <input type="text" name="" id="lname" placeholder="Enter last name" required>
+            </div>
+            <input type="email" name="" id="mail" placeholder="Enter your email" required>
+            <input type="number" name="" id="phone" placeholder="Enter your valid phone number" required>
+            <input type="number" name="" id="people" placeholder="Enter number of people" required>
+            <label for="">Choose your booking date</label>
+            <input type="date" name="" id="date" required>
+            <label for="">Choose your time of arrival</label>
+            <input type="time" name="" id="time" required>
+            <div class="buttons">
+                <button class="clear" id="clear" type="button">Clear</button>
+                <button class="submit" id="submit">Submit</button>
+            </div>
+        </form>
+
+        <div class="dialogue_section" id="dialogue_section">
+            <div class="dialog" id="dialog">
+                <!-- <span class="close-btn" onclick="closeDialog()">&times;</span> -->
+                 <span class="material-symbols-outlined" onclick="closeDialog()">close</span>
+
+                <h2>Confirm Booking</h2>
+                <p>Please check the details to confirm:</p>
+                <p id="form_details"></p>
+                <div class="dialog_buttons">
+                    <button id="cancel" onclick="closeDialog()">Cancel</button>
+                    <button id="confirm" onclick="confirmBooking()" type="button">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>
